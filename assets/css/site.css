@@ -1159,6 +1159,17 @@ a.person { display: block; }
   .people.three .person-card { grid-template-columns: 112px minmax(0, 1fr); gap: 18px; }
 }
 
+
+/* v7: balanced heading wraps, folded bios */
+.h1, .h2, .h3 { text-wrap: balance; }
+.bio-more { margin: 0 0 14px; }
+.bio-more summary { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; font-size: 15px; color: var(--blue); list-style: none; padding: 4px 0; }
+.bio-more summary::-webkit-details-marker { display: none; }
+.bio-more summary::after { content: ''; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform 0.2s var(--ease); }
+.bio-more[open] summary::after { transform: rotate(-135deg) translateY(-1px); }
+.bio-more summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.bio-more[open] summary { margin-bottom: 10px; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
