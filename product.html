@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://player.vimeo.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="./assets/css/site.css?v=11">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="./assets/css/site.css?v=12">
 </head>
 <body>
 
@@ -32,7 +32,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="./index.html" aria-label="Loadsters home">
-        <img src="https://cdn.prod.website-files.com/6864371a59ad287681638315/68646e896e506c3f58735a6a_Loadsters.png" alt="Loadsters" width="160" height="32">
+        <img src="https://cdn.prod.website-files.com/6864371a59ad287681638315/686588a871d36e8ea33dbb50_Loadsters%20White%20with%20Orange.png" alt="Loadsters" width="160" height="32">
       </a>
       <nav class="nav" aria-label="Main">
         <a href="./product.html" class="active" aria-current="page">Solution</a>
@@ -143,45 +143,44 @@
       </div>
     </section>
 
-    <!-- How it works: video clips -->
-    <section class="section section-grey" id="how">
+    <!-- How it works: video tiles -->
+    <section class="section section-night on-dark tiles-section" id="how">
       <div class="container">
         <div class="section-head">
           <h2 class="h2">How it works on a turn.</h2>
           <p class="lead">Three steps, using the belt loader already at the aircraft.</p>
         </div>
-        <div class="clips">
-          <article class="clip">
-            <div class="clip-media" style="background-image:url('https://cdn.prod.website-files.com/6864371a59ad287681638315/68a7487f8d6efebc438e25e3_Hovering%20Board%20800%20x%20600.png');">
-              <span class="clip-step">1</span>
-              <div data-vimeo data-start="10" data-end="21" aria-hidden="true"></div>
-              <span class="clip-live">3D demo</span>
+      </div>
+      <div class="tiles">
+          <article class="tile" style="background-image:url('https://cdn.prod.website-files.com/6864371a59ad287681638315/68a7487f8d6efebc438e25e3_Hovering%20Board%20800%20x%20600.png');">
+            <div data-vimeo data-start="10" data-end="21" aria-hidden="true"></div>
+            <div class="tile-body">
+              <span class="tile-n">1</span>
+              <h3 class="tile-title">Set</h3>
+              <p>Boards feed off the belt loader into the hold and connect end to end, up to 17.5 ft.</p>
             </div>
-            <h3 class="h3">Set</h3>
-            <p class="text">Boards feed off the belt loader into the hold and connect end to end, up to 17.5 ft.</p>
           </article>
-          <article class="clip">
-            <div class="clip-media" style="background-image:url('https://cdn.prod.website-files.com/6864371a59ad287681638315/6876af4768b82ff3df1a8a5a_Cargo%20on%20Conveyors.png');">
-              <span class="clip-step">2</span>
-              <div data-vimeo data-start="45" data-end="56" aria-hidden="true"></div>
-              <span class="clip-live">3D demo</span>
+          <article class="tile" style="background-image:url('https://cdn.prod.website-files.com/6864371a59ad287681638315/6876af4768b82ff3df1a8a5a_Cargo%20on%20Conveyors.png');">
+            <div data-vimeo data-start="45" data-end="56" aria-hidden="true"></div>
+            <div class="tile-body">
+              <span class="tile-n">2</span>
+              <h3 class="tile-title">Load and unload</h3>
+              <p>Easy-to-use controls set 6, 12 or 18 bags a minute, in either direction, with a safety stop on the board.</p>
             </div>
-            <h3 class="h3">Load and unload</h3>
-            <p class="text">Easy-to-use controls set 6, 12 or 18 bags a minute, in either direction, with a safety stop on the board.</p>
           </article>
-          <article class="clip">
-            <div class="clip-media" style="background-image:url('https://cdn.prod.website-files.com/6864371a59ad287681638315/68654c7b27e96d22d6151651_Loadster%20on%20Beltloader.png');">
-              <span class="clip-step">3</span>
-              <div data-vimeo data-start="63" data-end="72" aria-hidden="true"></div>
-              <span class="clip-live">3D demo</span>
+          <article class="tile" style="background-image:url('https://cdn.prod.website-files.com/6864371a59ad287681638315/68654c7b27e96d22d6151651_Loadster%20on%20Beltloader.png');">
+            <div data-vimeo data-start="63" data-end="72" aria-hidden="true"></div>
+            <div class="tile-body">
+              <span class="tile-n">3</span>
+              <h3 class="tile-title">Retrieve and recharge</h3>
+              <p>Boards come back out to the charging hub on the belt loader, ready for the next flight.</p>
             </div>
-            <h3 class="h3">Retrieve and recharge</h3>
-            <p class="text">Boards come back out to the charging hub on the belt loader, ready for the next flight.</p>
           </article>
-        </div>
+      </div>
+      <div class="container">
         <div class="how-foot">
           <p>Watch all three steps in the full 78-second walkthrough.</p>
-          <button class="btn btn-outline" type="button" data-open-video><span class="play" aria-hidden="true"></span>Watch the full demo</button>
+          <button class="btn btn-outline-white" type="button" data-open-video><span class="play" aria-hidden="true"></span>Watch the full demo</button>
         </div>
       </div>
     </section>
@@ -285,6 +284,6 @@
     </div>
   </div>
 
-  <script src="./assets/js/site.js?v=11"></script>
+  <script src="./assets/js/site.js?v=12"></script>
 </body>
 </html>

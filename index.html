@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://player.vimeo.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="./assets/css/site.css?v=11">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="./assets/css/site.css?v=12">
 </head>
 <body>
 
@@ -32,7 +32,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="./index.html" aria-label="Loadsters home">
-        <img src="https://cdn.prod.website-files.com/6864371a59ad287681638315/68646e896e506c3f58735a6a_Loadsters.png" alt="Loadsters" width="160" height="32">
+        <img src="https://cdn.prod.website-files.com/6864371a59ad287681638315/686588a871d36e8ea33dbb50_Loadsters%20White%20with%20Orange.png" alt="Loadsters" width="160" height="32">
       </a>
       <nav class="nav" aria-label="Main">
         <a href="./product.html">Solution</a>
@@ -59,131 +59,122 @@
   </header>
 
   <main id="top">
-    <!-- Hero: full-bleed 3D demo -->
+
+    <!-- Hero: full-screen 3D demo -->
     <section class="hero on-dark" style="background-image:url('https://cdn.prod.website-files.com/6864371a59ad287681638315/6876af4768b82ff3df1a8a5a_Cargo%20on%20Conveyors.png');">
       <div class="hero-video" data-vimeo data-start="9" data-end="72" data-zoom="1.04" aria-hidden="true"></div>
       <div class="container hero-content">
         <span class="kicker">In-hold baggage automation for <span class="nowrap">narrow-body</span> aircraft</span>
         <h1 class="h1">Take the heavy lifting out of the cargo hold.</h1>
-        <p class="lead">Loadsters are wireless, battery-powered conveyor boards that carry bags 17.5 feet into the hold, straight from the belt loader you already have.</p>
+        <p class="lead">Wireless, battery-powered conveyor boards that carry bags 17.5 feet into the hold, straight from the belt loader you already have.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="./contact.html">Book a demo</a>
           <button class="btn btn-outline-white" type="button" data-open-video><span class="play" aria-hidden="true"></span>Watch the full demo</button>
         </div>
       </div>
-    </section>
-
-    <section class="pillars" aria-label="Why Loadsters">
       <div class="container">
-        <div class="pillar"><strong>Safer</strong><p>Less kneeling, twisting and throwing bags inside the hold.</p></div>
-        <div class="pillar"><strong>Faster</strong><p>A steady 6 to 18 bags a minute, loading or unloading.</p></div>
-        <div class="pillar"><strong>Smarter</strong><p>Works with most belt loaders. No aircraft changes.</p></div>
+        <ul class="hero-facts" aria-label="Why Loadsters">
+          <li><strong>Safer</strong><span>Less kneeling, twisting and throwing bags inside the hold.</span></li>
+          <li><strong>Faster</strong><span>A steady 6 to 18 bags a minute, loading or unloading.</span></li>
+          <li><strong>Smarter</strong><span>Works with most belt loaders. No aircraft changes.</span></li>
+        </ul>
       </div>
     </section>
 
-
     <!-- Problem: why it matters -->
-    <section class="section" id="problem">
-      <div class="container problem">
-        <figure class="problem-photo">
-          <img src="https://cdn.prod.website-files.com/6864371a59ad287681638315/6865bc506dc92a644b1bf7ce_Plane%20at%20Sunset.png" alt="Ground crew working around an aircraft on the ramp at sunset" loading="lazy">
-        </figure>
-        <div class="problem-body">
-          <h2 class="h2">Ramp work is one of aviation's hardest jobs.</h2>
-          <p class="lead">Belt loaders stop at the cargo door. Past it, agents kneel, twist and throw every bag by hand, and bags, freight and aircraft get damaged along the way.</p>
-          <ul class="stats">
-            <li><span class="num">230,000+</span><p><strong>Ramp staff injuries a year,</strong> the second highest of any airline job.</p></li>
-            <li><span class="num">50%</span><p><strong>Annual turnover</strong> among ramp staff.</p></li>
-            <li><span class="num"><small>Up to</small>7%</span><p><strong>Of flight delays</strong> come from loading and unloading.</p></li>
-          </ul>
-          <p class="more"><a class="link" href="./safety.html">Why the hold is so hard on crews</a></p>
-        </div>
+    <section class="panel on-dark" id="problem" style="background-image:url('https://cdn.prod.website-files.com/6864371a59ad287681638315/6865bc506dc92a644b1bf7ce_Plane%20at%20Sunset.png');">
+      <div class="container">
+        <h2 class="h2">Ramp work is one of aviation's hardest jobs.</h2>
+        <p class="lead">Belt loaders stop at the cargo door. Past it, agents kneel, twist and throw every bag by hand, and bags, freight and aircraft get damaged along the way.</p>
+        <ul class="bigstats">
+          <li><span class="num">230,000+</span><span class="lbl">ramp staff injuries a year, the second highest of any airline job</span></li>
+          <li><span class="num">50%</span><span class="lbl">annual turnover among ramp staff</span></li>
+          <li><span class="num"><small>Up to</small>7%</span><span class="lbl">of flight delays come from loading and unloading</span></li>
+        </ul>
+        <p class="more"><a class="link" href="./safety.html">Why the hold is so hard on crews</a></p>
       </div>
     </section>
 
     <!-- What it is -->
-    <section class="section section-grey" id="solution">
-      <div class="container solution">
-        <div>
+    <section class="section section-paper" id="solution">
+      <div class="container">
+        <div class="section-head">
           <h2 class="h2">Belt loaders stop at the door. Loadsters keeps going.</h2>
-          <p class="lead lead-gap">Five wireless, battery-powered boards carry bags the last 17.5 ft into the hold, so fewer bags are moved by hand. Compatible with the B737, A320 and <span class="nowrap">E-Jet</span> series.</p>
-          <ul class="key-specs">
-            <li><strong>17.5 ft</strong><span>Reach into the hold</span></li>
-            <li><strong>&lt;32 lb</strong><span>Per board (14.5 kg)</span></li>
-            <li><strong>6 to 18</strong><span>Bags a minute, three speeds</span></li>
-            <li><strong>150 lb</strong><span>Load capacity (68 kg)</span></li>
-          </ul>
-          <div class="btn-row">
-            <a class="btn btn-blue" href="./product.html">Explore the system</a>
-            <button class="btn btn-outline" type="button" data-open-video><span class="play" aria-hidden="true"></span>Watch the demo</button>
-          </div>
+          <p class="lead">Five wireless, battery-powered boards carry bags the last 17.5 ft into the hold, so fewer bags are moved by hand. Compatible with the B737, A320 and <span class="nowrap">E-Jet</span> series.</p>
         </div>
-        <div class="render-frame">
-          <img src="https://cdn.prod.website-files.com/6864371a59ad287681638315/68a5df3b944c33f16253f8c4_0aa72f1cfe27d394807f0b655a66ab98_Board%20at%2045%20transparent.png" alt="A Loadsters conveyor board at an angle">
+        <figure class="board-stage">
+          <img src="https://cdn.prod.website-files.com/6864371a59ad287681638315/68a5df3b944c33f16253f8c4_0aa72f1cfe27d394807f0b655a66ab98_Board%20at%2045%20transparent.png" alt="A Loadsters conveyor board">
+          <figcaption class="dim"><span class="dim-line" aria-hidden="true"></span><span>One board: 42 in (1.1 m), under 32 lb. Five link up to 17.5 ft.</span></figcaption>
+        </figure>
+        <ul class="spec-row">
+          <li><strong>17.5 ft</strong><span>Reach into the hold</span></li>
+          <li><strong>&lt;32 lb</strong><span>Per board (14.5 kg)</span></li>
+          <li><strong>6&ndash;18</strong><span>Bags a minute, three speeds</span></li>
+          <li><strong>150 lb</strong><span>Load capacity (68 kg)</span></li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-blue" href="./product.html">Explore the system</a>
+          <button class="btn btn-outline" type="button" data-open-video><span class="play" aria-hidden="true"></span>Watch the demo</button>
         </div>
       </div>
     </section>
 
-    <!-- How it works: video clips -->
-    <section class="section" id="how">
+    <!-- How it works: video tiles -->
+    <section class="section section-night on-dark tiles-section" id="how">
       <div class="container">
         <div class="section-head">
           <h2 class="h2">From belt loader to hold in three steps.</h2>
           <p class="lead">Set up, load and pack away with the belt loader already at the aircraft.</p>
         </div>
-        <div class="clips">
-          <article class="clip">
-            <div class="clip-media" style="background-image:url('https://cdn.prod.website-files.com/6864371a59ad287681638315/687db401348c0b8b76918b98_Loadster%20on%20Beltloader%20Cropped.jpg');">
-              <span class="clip-step">1</span>
-              <div data-vimeo data-start="17" data-end="29" aria-hidden="true"></div>
-              <span class="clip-live">3D demo</span>
+      </div>
+      <div class="tiles">
+          <article class="tile" style="background-image:url('https://cdn.prod.website-files.com/6864371a59ad287681638315/687db401348c0b8b76918b98_Loadster%20on%20Beltloader%20Cropped.jpg');">
+            <div data-vimeo data-start="17" data-end="29" aria-hidden="true"></div>
+            <div class="tile-body">
+              <span class="tile-n">1</span>
+              <h3 class="tile-title">Set</h3>
+              <p>Feed the boards straight off your belt loader into the cargo hold.</p>
             </div>
-            <h3 class="h3">Set</h3>
-            <p class="text">Feed the boards straight off your belt loader into the cargo hold.</p>
           </article>
-          <article class="clip">
-            <div class="clip-media" style="background-image:url('https://cdn.prod.website-files.com/6864371a59ad287681638315/6876af4768b82ff3df1a8a5a_Cargo%20on%20Conveyors.png');">
-              <span class="clip-step">2</span>
-              <div data-vimeo data-start="36" data-end="45" aria-hidden="true"></div>
-              <span class="clip-live">3D demo</span>
+          <article class="tile" style="background-image:url('https://cdn.prod.website-files.com/6864371a59ad287681638315/6876af4768b82ff3df1a8a5a_Cargo%20on%20Conveyors.png');">
+            <div data-vimeo data-start="36" data-end="45" aria-hidden="true"></div>
+            <div class="tile-body">
+              <span class="tile-n">2</span>
+              <h3 class="tile-title">Load and unload</h3>
+              <p>The boards link together and move baggage, mail and cargo at variable speeds.</p>
             </div>
-            <h3 class="h3">Load and unload</h3>
-            <p class="text">The boards link together and move baggage, mail and cargo at variable speeds.</p>
           </article>
-          <article class="clip">
-            <div class="clip-media" style="background-image:url('https://cdn.prod.website-files.com/6864371a59ad287681638315/68654c7b27e96d22d6151651_Loadster%20on%20Beltloader.png');">
-              <span class="clip-step">3</span>
-              <div data-vimeo data-start="63" data-end="72" aria-hidden="true"></div>
-              <span class="clip-live">3D demo</span>
+          <article class="tile" style="background-image:url('https://cdn.prod.website-files.com/6864371a59ad287681638315/68654c7b27e96d22d6151651_Loadster%20on%20Beltloader.png');">
+            <div data-vimeo data-start="63" data-end="72" aria-hidden="true"></div>
+            <div class="tile-body">
+              <span class="tile-n">3</span>
+              <h3 class="tile-title">Retrieve and recharge</h3>
+              <p>Return the boards to the hub on the belt loader to recharge for the next flight.</p>
             </div>
-            <h3 class="h3">Retrieve and recharge</h3>
-            <p class="text">Return the boards to the hub on the belt loader to recharge for the next flight.</p>
           </article>
-        </div>
+      </div>
+      <div class="container">
         <div class="how-foot">
           <p>See every step in the full 78-second walkthrough, or <a class="link" href="./product.html#how">see how it works in detail</a>.</p>
-          <button class="btn btn-outline" type="button" data-open-video><span class="play" aria-hidden="true"></span>Watch the full demo</button>
+          <button class="btn btn-outline-white" type="button" data-open-video><span class="play" aria-hidden="true"></span>Watch the full demo</button>
         </div>
       </div>
     </section>
 
-    <!-- EASA: urgency -->
-    <section class="easa-strip on-dark" id="easa" aria-label="EASA 2028">
+    <!-- EASA countdown -->
+    <section class="countdown-band on-dark plain" id="easa">
       <div class="container">
-        <div class="easa-copy">
+        <div class="cd-copy">
           <h2 class="h2">EASA's 2028 rules reach inside the hold.</h2>
-          <p class="text">The first binding EU standards for ground-handling safety, training and equipment apply from March 28, 2028.</p>
+          <p class="lead">The first binding EU standards for ground-handling safety, training and equipment apply from March 28, 2028.</p>
+          <div class="btn-row"><a class="btn btn-white" href="./safety.html#easa">What the rules mean</a><a class="btn btn-outline-white" href="https://q8b65.share.hsforms.com/25pz-IyOpQkWT0SycQ04ACw" target="_blank" rel="noopener noreferrer">Download the white paper</a></div>
         </div>
-        <div class="countdown-row"><span class="countdown" data-countdown="2028-03-28">477</span><span class="countdown-label">days to compliance</span></div>
-        <div class="btn-row">
-          <a class="btn btn-white" href="./safety.html#easa">What the rules mean</a>
-          <a class="btn btn-outline-white" href="https://q8b65.share.hsforms.com/25pz-IyOpQkWT0SycQ04ACw" target="_blank" rel="noopener noreferrer">White paper</a>
-        </div>
+        <div class="cd-num"><span class="countdown" data-countdown="2028-03-28">477</span><span class="countdown-label">days until compliance is required</span></div>
       </div>
     </section>
 
     <!-- Why Loadsters exists -->
-    <section class="section section-grey" id="founder">
+    <section class="section" id="founder">
       <div class="container founder">
         <figure class="founder-photo"><img src="https://cdn.prod.website-files.com/6864371a59ad28768163838f/687d807c4e8dc11e691d094f_Gerry%20Cutler.png" alt="Gerry Cutler, founder of Loadsters" loading="lazy"></figure>
         <div>
@@ -243,6 +234,6 @@
     </div>
   </div>
 
-  <script src="./assets/js/site.js?v=11"></script>
+  <script src="./assets/js/site.js?v=12"></script>
 </body>
 </html>
