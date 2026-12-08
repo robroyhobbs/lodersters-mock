@@ -283,6 +283,10 @@
   /* ---------- Contact form ---------- */
   function initForm() {
     var select = $('[data-topic-select]');
+    var urlTopic = new URLSearchParams(window.location.search).get('topic');
+    if (select && urlTopic) {
+      Array.prototype.forEach.call(select.options, function (o) { if (o.value === urlTopic || o.text === urlTopic) select.value = o.value; });
+    }
     $$('[data-topic]').forEach(function (a) {
       a.addEventListener('click', function () { if (select) select.value = a.dataset.topic; });
     });
