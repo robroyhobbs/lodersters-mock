@@ -303,7 +303,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var name = (form.elements.name.value || 'there').trim().split(' ')[0];
-      $('[data-form-done-text]', done).textContent = 'Thanks, ' + name + '. This is a prototype, so nothing was sent. On the live site, your ' + form.elements.topic.value.toLowerCase() + ' request goes straight to the Loadsters team.';
+      $('[data-form-done-text]', done).textContent = 'Thanks, ' + name + '. This is a prototype, so nothing was sent. On the live site, your request about ' + form.elements.topic.options[form.elements.topic.selectedIndex].text.toLowerCase() + ' goes straight to the Loadsters team.';
       form.hidden = true;
       done.classList.add('visible');
       done.focus();
