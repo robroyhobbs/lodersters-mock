@@ -130,13 +130,18 @@
     iframe.setAttribute('aria-hidden', 'true');
     holder.appendChild(iframe);
 
-    // Size the 16:9 player to cover its frame, zoomed slightly to crop the video's baked-in edges.
-    var zoom = Number(holder.dataset.zoom || 1.14);
+    // Size the 16:9 player to cover its frame. The demo has captions burned into its top band,
+    // so the top `crop` share of the video sits above the frame and the rest is centred in it.
+    var zoom = Number(holder.dataset.zoom || 1.06);
+    var crop = Number(holder.dataset.crop || 0.22);
     var fit = function () {
       var r = holder.getBoundingClientRect();
-      var unit = Math.max(r.width / 16, r.height / 9) * zoom;
-      iframe.style.width = Math.ceil(unit * 16) + 'px';
-      iframe.style.height = Math.ceil(unit * 9) + 'px';
+      var unit = Math.max(r.width / 16, r.height / (9 * (1 - crop))) * zoom;
+      var w = unit * 16, h = unit * 9;
+      iframe.style.width = Math.ceil(w) + 'px';
+      iframe.style.height = Math.ceil(h) + 'px';
+      iframe.style.left = Math.floor((r.width - w) / 2) + 'px';
+      iframe.style.top = Math.floor((r.height - h * (1 - crop)) / 2 - h * crop) + 'px';
     };
     fit();
     window.addEventListener('resize', fit);
