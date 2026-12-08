@@ -27,7 +27,12 @@ OG_RE = re.compile(r'<meta property="og:image" content="[^"]+">')
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
 SKIP = {'.git', '.github', 'scripts', '_site', 'README.md'}
 MAX_WIDTH = 2000
-TEXT_FILES = ('index.html', 'assets/js/site.js', 'assets/css/site.css')
+ASSET_FILES = ('assets/js/site.js', 'assets/css/site.css')
+
+
+def text_files(dst):
+    pages = sorted(f for f in os.listdir(dst) if f.endswith('.html'))
+    return pages + [f for f in ASSET_FILES if os.path.exists(os.path.join(dst, f))]
 
 OFFLINE = os.environ.get('LOCALIZE_OFFLINE_TEST') == '1'
 
@@ -98,7 +103,7 @@ def copy_site(src, dst):
 def localize_images(dst):
     urls = set()
     contents = {}
-    for rel in TEXT_FILES:
+    for rel in text_files(dst):
         path = os.path.join(dst, rel)
         if not os.path.exists(path):
             continue
@@ -139,13 +144,17 @@ def localize_images(dst):
 
 
 def localize_fonts(dst):
-    html_path = os.path.join(dst, 'index.html')
-    html = open(html_path, encoding='utf-8').read()
-    m = FONT_LINK_RE.search(html)
-    if not m:
+    pages = [os.path.join(dst, f) for f in sorted(os.listdir(dst)) if f.endswith('.html')]
+    font_url = None
+    for path in pages:
+        m = FONT_LINK_RE.search(open(path, encoding='utf-8').read())
+        if m:
+            font_url = m.group(1)
+            break
+    if not font_url:
         return
     try:
-        css = fetch(m.group(1)).decode('utf-8')
+        css = fetch(font_url).decode('utf-8')
         font_dir = os.path.join(dst, 'assets', 'fonts')
         os.makedirs(font_dir, exist_ok=True)
 
@@ -159,11 +168,13 @@ def localize_fonts(dst):
         css = re.sub(r'url\((https://fonts\.gstatic\.com/[^)]+)\)', repl, css)
         with open(os.path.join(dst, 'assets', 'css', 'fonts.css'), 'w', encoding='utf-8') as f:
             f.write(css)
-        html = html.replace(m.group(0), '<link rel="stylesheet" href="./assets/css/fonts.css">')
-        html = PRECONNECT_RE.sub('', html)
-        with open(html_path, 'w', encoding='utf-8') as f:
-            f.write(html)
-        print(f'  fonts  {len(os.listdir(font_dir))} files self-hosted')
+        for path in pages:
+            html = open(path, encoding='utf-8').read()
+            html = FONT_LINK_RE.sub('<link rel="stylesheet" href="./assets/css/fonts.css">', html)
+            html = PRECONNECT_RE.sub('', html)
+            with open(path, 'w', encoding='utf-8') as f:
+                f.write(html)
+        print(f'  fonts  {len(os.listdir(font_dir))} files self-hosted for {len(pages)} pages')
     except Exception as e:
         print(f'  WARN   kept Google Fonts link ({e})')
 
