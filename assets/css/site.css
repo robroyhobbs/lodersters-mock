@@ -1347,6 +1347,33 @@ a.person { display: block; }
   .board-stage img { width: 118%; }
 }
 
+
+/* v9: the Solution page as one continuous dark scene */
+.section-night + .section-night { border-top: 1px solid var(--hair); }
+.explorer-dark .spec-table th { color: #8E9BB3; }
+.explorer-dark .spec-table td { color: #FFFFFF; font-weight: 500; }
+.explorer-dark .spec-table th, .explorer-dark .spec-table td { border-bottom-color: var(--hair); }
+.explorer-dark .spec-table tr:first-child th, .explorer-dark .spec-table tr:first-child td { border-top-color: rgba(255, 255, 255, 0.4); }
+.explorer-dark .inspector { background: var(--navy); border-color: var(--hair); border-radius: 0; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%); }
+.explorer-dark .inspector-visual { background: radial-gradient(70% 72% at 50% 45%, #1D3A72 0%, #0E1F3F 52%, var(--navy) 100%); border-bottom-color: var(--hair); }
+.explorer-dark .board-wrap img { filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.6)); }
+.explorer-dark .hotspot-pin { background: #FFFFFF; color: var(--navy); border-color: var(--navy); }
+.explorer-dark .hotspot-pin:hover, .explorer-dark .hotspot-pin.active { background: var(--orange); color: #FFFFFF; border-color: #FFFFFF; }
+.explorer-dark .part-title { color: #FFFFFF; font-weight: 500; }
+.explorer-dark .part-body { color: var(--dim); }
+.explorer-dark .part-spec { color: #FF9A5C; }
+.explorer-dark .part-list { border-top-color: var(--hair); }
+.explorer-dark .part-btn { color: var(--dim); border-bottom-color: var(--hair); }
+.explorer-dark .part-btn .num { background: var(--steel); color: #FFFFFF; }
+.explorer-dark .part-btn:hover, .explorer-dark .part-btn.active { color: #FFFFFF; }
+.section-night .btn-outline { border-color: rgba(255, 255, 255, 0.55); color: #FFFFFF; }
+.section-night .btn-outline:hover { background: #FFFFFF; color: var(--ink); }
+.section-night .compat { border-top-color: rgba(255, 255, 255, 0.35); }
+.section-night .compat > div + div { border-left-color: var(--hair); }
+.section-night .compat strong { color: #8E9BB3; }
+.section-night .compat > div > span { color: #FFFFFF; }
+.section-night .section-head .lead { color: var(--dim); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
