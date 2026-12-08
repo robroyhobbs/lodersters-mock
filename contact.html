@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://player.vimeo.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="./assets/css/site.css?v=10">
+  <link rel="stylesheet" href="./assets/css/site.css?v=11">
 </head>
 <body>
 
@@ -83,14 +83,18 @@
         </div>
         <div class="form-card">
           <form data-form>
-            <h3 class="h3">Book a demo</h3>
+            <h3 class="h3">Send a request</h3>
             <div class="form-grid">
               <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
               <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-              <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization" required></div>
-              <div class="field"><label for="f-topic">Topic</label>
-                <select id="f-topic" name="topic" data-topic-select><option>Demo</option><option>Field trial</option><option>Spec sheet</option><option>Investors</option><option>Press</option></select>
+              <div class="field"><label for="f-company">Organization</label><input id="f-company" name="company" autocomplete="organization" required></div>
+              <div class="field"><label for="f-role">Role</label>
+                <select id="f-role" name="role" required><option value="" disabled selected>Choose one</option><option>Airline</option><option>Ground handler</option><option>Airport</option><option>Investor</option><option>Media</option><option>Other</option></select>
               </div>
+              <div class="field"><label for="f-topic">Interested in</label>
+                <select id="f-topic" name="topic" data-topic-select><option>Demo</option><option>Field trial</option><option>Spec sheet</option><option>Purchase options</option><option value="Investors">Investment</option><option>Working with Loadsters</option><option>Press</option></select>
+              </div>
+              <div class="field"><label for="f-phone">Phone <span class="muted">(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
               <div class="field full"><label for="f-msg">Message <span class="muted">(optional)</span></label><textarea id="f-msg" name="message" rows="3"></textarea></div>
             </div>
             <button class="btn btn-primary btn-block" type="submit">Send request</button>
@@ -139,6 +143,6 @@
     </div>
   </div>
 
-  <script src="./assets/js/site.js?v=10"></script>
+  <script src="./assets/js/site.js?v=11"></script>
 </body>
 </html>
