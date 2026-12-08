@@ -57,7 +57,7 @@
 
   var PARTS = {
     1: { title: 'Unibody frame', body: 'A one-piece frame built for tough, changing ramp conditions, carrying loads up to 150 lb.', spec: 'Under 32 lb per board' },
-    2: { title: 'Tool-free coupler', body: 'Boards connect end to end in seconds, so you can adjust the overall length to fit the hold.', spec: '42 in per board, up to 17.5 ft' },
+    2: { title: 'Tool-free coupler', body: 'Boards connect quickly end to end, so you can adjust the overall length to fit the hold.', spec: '42 in per board, up to 17.5 ft' },
     3: { title: 'Controls and safety stop', body: 'Standard controls for speed, direction and safety stops, right on the board.', spec: '6, 12 or 18 bags a minute' },
     4: { title: 'Wireless sync', body: 'Boards communicate wirelessly for fast setup and synchronized operation. No cables on the hold floor.', spec: 'Synchronized speed and stops' },
     5: { title: 'Battery and hub', body: 'Each board is battery powered and recharges in the compact hub on the belt loader between flights.', spec: '5 boards and 1 charging hub' }
