@@ -130,6 +130,17 @@
     iframe.setAttribute('aria-hidden', 'true');
     holder.appendChild(iframe);
 
+    // Size the 16:9 player to cover its frame, zoomed slightly to crop the video's baked-in edges.
+    var zoom = Number(holder.dataset.zoom || 1.14);
+    var fit = function () {
+      var r = holder.getBoundingClientRect();
+      var unit = Math.max(r.width / 16, r.height / 9) * zoom;
+      iframe.style.width = Math.ceil(unit * 16) + 'px';
+      iframe.style.height = Math.ceil(unit * 9) + 'px';
+    };
+    fit();
+    window.addEventListener('resize', fit);
+
     var post = function (method, value) {
       if (!iframe.contentWindow) return;
       var msg = value === undefined ? { method: method } : { method: method, value: value };
