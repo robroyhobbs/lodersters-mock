@@ -1080,6 +1080,85 @@ a.person { display: block; }
   .paper .post-thumb { max-width: 220px; }
 }
 
+
+/* ---------- v6: why-first sections, fewer repeats ---------- */
+
+/* Inner hero with a looping demo clip behind the copy */
+.page-hero.has-video { min-height: clamp(380px, 46vw, 520px); display: flex; align-items: center; }
+.page-hero.has-video > .container { width: 100%; }
+
+/* Product hero: render cropped in a frame (hides the baked-in wordmark) */
+.hero-frame {
+  margin: 0;
+  aspect-ratio: 6 / 5;
+  overflow: hidden;
+  border-radius: var(--r);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #DADFE6;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+}
+.hero-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 100% 0; transform: scale(1.14); transform-origin: 100% 0; }
+
+/* Home: compact EASA strip */
+.easa-strip { background: var(--navy); color: #FFFFFF; }
+.easa-strip .container {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) auto auto;
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+  padding-top: clamp(48px, 5vw, 72px);
+  padding-bottom: clamp(48px, 5vw, 72px);
+}
+.easa-strip .h2 { font-size: clamp(26px, 2.6vw, 36px); max-width: 20ch; }
+.easa-strip .text { margin: 14px 0 0; color: #C9D5EA; max-width: 52ch; }
+.easa-strip .countdown-row { margin: 0; padding: 0; border: 0; display: grid; gap: 4px; }
+.easa-strip .btn-row { flex-wrap: nowrap; }
+
+/* Home: the stake for each audience */
+.audience-why { margin: 10px 0 0; font-weight: 600; color: var(--blue); max-width: 30ch; }
+
+/* Home: founder story */
+.founder { display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+.founder-photo { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--r); background: linear-gradient(180deg, #E9EEF5, #D9E1EC); }
+.founder-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.founder .text { margin: 20px 0 0; max-width: 58ch; }
+
+/* Home: text-only insight cards */
+.posts.compact .post { padding-top: 24px; min-height: 0; }
+.posts.compact .post-title { font-size: 21px; }
+
+/* Safety: evidence list */
+.evidence { list-style: none; margin: 32px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.evidence li { position: relative; padding: 16px 0 16px 26px; border-bottom: 1px solid var(--line); color: var(--ink-2); }
+.evidence li::before { content: ''; position: absolute; left: 0; top: 25px; width: 10px; height: 10px; background: var(--orange); border-radius: 1px; }
+#problem .solution .stats { margin-top: 8px; }
+
+/* Company: executives row, then a three-up team row */
+.people + .people { margin-top: clamp(48px, 5vw, 72px); padding-top: clamp(40px, 4.5vw, 64px); border-top: 1px solid var(--line); }
+.people.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.people.three .person-card { grid-template-columns: 1fr; gap: 20px; align-content: start; }
+.people.three .person-photo { width: 132px; }
+
+@media (max-width: 1120px) {
+  .easa-strip .container { grid-template-columns: 1fr auto; }
+  .easa-strip .btn-row { grid-column: 1 / -1; }
+  .people.three { grid-template-columns: 1fr; }
+  .people.three .person-card { grid-template-columns: 168px minmax(0, 1fr); gap: 28px; }
+  .people.three .person-photo { width: auto; }
+}
+
+@media (max-width: 860px) {
+  .founder { grid-template-columns: 1fr; }
+  .founder-photo { max-width: 320px; }
+  .hero-frame { aspect-ratio: 4 / 3; }
+}
+
+@media (max-width: 600px) {
+  .easa-strip .container { grid-template-columns: 1fr; }
+  .easa-strip .btn-row { flex-wrap: wrap; }
+  .people.three .person-card { grid-template-columns: 112px minmax(0, 1fr); gap: 18px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
