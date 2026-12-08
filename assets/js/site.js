@@ -161,17 +161,22 @@
       if (typeof d === 'string') { try { d = JSON.parse(d); } catch (err) { return; } }
       if (!d || !d.event) return;
       if (d.event === 'ready') {
+        // The postMessage API reports progress as playProgress; newer players also send timeupdate.
+        post('addEventListener', 'playProgress');
         post('addEventListener', 'timeupdate');
-        post('addEventListener', 'play');
         if (start) post('setCurrentTime', start);
         post('play');
       }
-      if (d.event === 'play') setTimeout(function () { iframe.classList.add('ready'); }, 250);
-      if (d.event === 'timeupdate' && end && d.data && d.data.seconds >= end) post('setCurrentTime', start);
+      if ((d.event === 'playProgress' || d.event === 'timeupdate') && d.data) {
+        var t = d.data.seconds;
+        // Show the player only once it is inside its segment, so the title card at 0:00 never flashes.
+        if (t >= start - 0.25 && (!end || t < end)) iframe.classList.add('ready');
+        if (end && t >= end) post('setCurrentTime', start);
+      }
     });
 
-    // Fallback in case the ready event is missed.
-    iframe.addEventListener('load', function () { setTimeout(function () { iframe.classList.add('ready'); }, 1500); });
+    // Fallback in case timeupdate events never arrive; the poster stays visible until then.
+    iframe.addEventListener('load', function () { setTimeout(function () { iframe.classList.add('ready'); }, 6000); });
     return { iframe: iframe, play: function () { post('play'); }, pause: function () { post('pause'); } };
   }
 
