@@ -1381,8 +1381,8 @@ a.person { display: block; }
    Navy   #0A1730  tools and data (simulator, investors, action cards)
    White  #FFFFFF  reading
    Mist   #EEF1F5  supporting reading and product staging (specs, checklists, bios)
-   Blue   #1F4FA3  the final ask only (closing band)
-   Orange #F36F21  actions and marks only (buttons, rules, step numbers, dimension lines)
+   Blue   #084387  the final ask only (closing band; brand logo blue)
+   Orange #F36B1D  actions and marks only (buttons, rules, step numbers, dimension lines)
    Rules: no two identical grounds touch; light and dark alternate; big light numerals are
    the recurring motif; a strong middle layer of type carries every light section.
    ===================================================================== */
@@ -1469,6 +1469,103 @@ a.person { display: block; }
   .people.three .person-photo { width: auto; }
   .countdown-band.light .cd-num::before { margin-left: 0; }
   #news .paper { grid-template-columns: 1fr; }
+}
+
+
+/* ==========================================================================
+   v11: meeting with Loadsters (Dec 8): proof, buyer teams, purchase, trade show
+   ========================================================================== */
+[hidden] { display: none !important; }
+.hero-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.hero-facts li:last-child strong { color: var(--orange); }
+
+/* Every team that signs off */
+.teams { margin: 0; border-top: 2px solid var(--ink); }
+.teams > div { display: grid; grid-template-columns: minmax(200px, 320px) minmax(0, 1fr); gap: 8px 40px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.teams dt { position: relative; padding-left: 24px; font-size: 20px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.teams dt::before { content: ""; position: absolute; left: 0; top: 0.42em; width: 10px; height: 10px; background: var(--orange); }
+.teams dd { margin: 0; font-size: 18px; line-height: 1.55; color: var(--mid); max-width: 62ch; }
+#fit .more { margin-top: 28px; }
+
+/* Purchase options */
+.buy-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); }
+.buy-options > div { border-top: 3px solid var(--orange); padding-top: 24px; }
+.buy-options .h3 { font-size: clamp(24px, 2.4vw, 32px); font-weight: 400; margin-bottom: 10px; }
+#buy .more { margin-top: 32px; }
+
+/* Safety: ruled features instead of icon columns */
+.features-ruled .feature svg { display: none; }
+.features-ruled .feature, .features-ruled .feature + .feature { border-left: 0; border-top: 3px solid var(--orange); padding: 24px 0 0; }
+.features-ruled { gap: clamp(20px, 3vw, 48px); border-top: 0; }
+
+/* Trade-show landing page */
+.show-facts { list-style: none; margin: 28px 0 32px; padding: 0; border-top: 2px solid var(--ink); }
+.show-facts li { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.show-facts strong { font-size: clamp(28px, 2.6vw, 36px); font-weight: 300; letter-spacing: -0.02em; line-height: 1; }
+.show-facts li:last-child strong { color: var(--orange); font-weight: 400; }
+.show-facts span { font-size: 16px; color: var(--mid); }
+.interest { border: 0; padding: 0; margin: 4px 0 0; min-width: 0; }
+.interest legend { font-size: 14px; font-weight: 500; color: var(--ink-2); padding: 0; margin-bottom: 8px; }
+.interest label { position: relative; display: block; margin-bottom: 8px; cursor: pointer; }
+.interest input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.interest span { display: block; padding: 13px 16px; border: 1px solid #C5CEDA; border-radius: 6px; font-size: 16px; color: var(--ink); background: #FFFFFF; }
+.interest label:hover span { border-color: var(--ink-2); }
+.interest input:checked + span { border-color: var(--orange); background: #FFF3EB; box-shadow: inset 0 0 0 1px var(--orange); font-weight: 600; }
+.interest input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+@media (max-width: 1100px) {
+  .hero-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; }
+}
+@media (max-width: 860px) {
+  #show .form-card { order: -1; }
+  .buy-options { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .teams > div { grid-template-columns: 1fr; padding: 22px 0; }
+  .show-facts li { grid-template-columns: 104px minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .hero-facts { grid-template-columns: 1fr; gap: 14px; }
+}
+
+
+/* v11b: Loadsters brand book (logo blue #084387, logo orange #F36B1D) */
+:root { --blue: #084387; --orange: #F36B1D; --orange-dark: #D9560C; }
+.cta-band { background: linear-gradient(120deg, #084387 0%, #06336A 100%); }
+.link { border-bottom-color: rgba(8, 67, 135, 0.25); }
+.field input:focus, .field select:focus, .field textarea:focus { box-shadow: 0 0 0 3px rgba(8, 67, 135, 0.15); }
+
+/* Home: proof from field trials */
+.proof { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+.proof .btn-row { margin-top: 32px; }
+.proof-stats { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.proof-stats li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid #C9D1DC; }
+.proof-stats strong { font-size: clamp(48px, 5vw, 72px); font-weight: 300; letter-spacing: -0.03em; line-height: 0.95; color: var(--ink); }
+.proof-stats li:first-child strong { color: var(--orange); font-weight: 400; }
+.proof-stats span { font-size: 17px; color: var(--mid); }
+.placeholder { margin: 24px 0 0; padding: 20px 22px; border: 1.5px dashed #9AA7B8; border-radius: 4px; font-size: 15px; color: var(--mid); background: rgba(255, 255, 255, 0.5); }
+
+/* Solution: how Loadsters compares */
+.compare { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 32px); }
+.compare > div { border-top: 1px solid var(--ink); padding-top: 24px; }
+.compare .h3 { margin-bottom: 10px; }
+.compare .text { color: var(--mid); }
+.compare .ours { border-top: 3px solid var(--orange); }
+.compare .ours .h3 { color: var(--orange); }
+.compare .ours .text { color: var(--ink); font-weight: 500; }
+
+/* Company: values */
+.values { list-style: none; margin: 32px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.values li { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.values strong { font-weight: 600; color: var(--ink); }
+.values span { color: var(--mid); }
+
+@media (max-width: 1100px) { .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; } }
+@media (max-width: 860px) { .proof { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .compare { grid-template-columns: 1fr; }
+  .proof-stats li { grid-template-columns: 1fr; gap: 6px; }
+  .values li { grid-template-columns: 1fr; gap: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
