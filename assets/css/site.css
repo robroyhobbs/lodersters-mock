@@ -1476,8 +1476,6 @@ a.person { display: block; }
    v11: meeting with Loadsters (Dec 8): proof, buyer teams, purchase, trade show
    ========================================================================== */
 [hidden] { display: none !important; }
-.hero-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.hero-facts li:last-child strong { color: var(--orange); }
 
 /* Every team that signs off */
 .teams { margin: 0; border-top: 2px solid var(--ink); }
@@ -1488,7 +1486,7 @@ a.person { display: block; }
 #fit .more { margin-top: 28px; }
 
 /* Purchase options */
-.buy-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); }
+.buy-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); }
 .buy-options > div { border-top: 3px solid var(--orange); padding-top: 24px; }
 .buy-options .h3 { font-size: clamp(24px, 2.4vw, 32px); font-weight: 400; margin-bottom: 10px; }
 #buy .more { margin-top: 32px; }
@@ -1513,9 +1511,6 @@ a.person { display: block; }
 .interest input:checked + span { border-color: var(--orange); background: #FFF3EB; box-shadow: inset 0 0 0 1px var(--orange); font-weight: 600; }
 .interest input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
 
-@media (max-width: 1100px) {
-  .hero-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; }
-}
 @media (max-width: 860px) {
   #show .form-card { order: -1; }
   .buy-options { grid-template-columns: 1fr; }
@@ -1523,9 +1518,6 @@ a.person { display: block; }
 @media (max-width: 720px) {
   .teams > div { grid-template-columns: 1fr; padding: 22px 0; }
   .show-facts li { grid-template-columns: 104px minmax(0, 1fr); }
-}
-@media (max-width: 560px) {
-  .hero-facts { grid-template-columns: 1fr; gap: 14px; }
 }
 
 
@@ -1567,6 +1559,16 @@ a.person { display: block; }
   .proof-stats li { grid-template-columns: 1fr; gap: 6px; }
   .values li { grid-template-columns: 1fr; gap: 4px; }
 }
+
+
+/* v12: purpose review (plain voice, questions, fewer asks) */
+.bigstats .lbl { font-size: 16px; line-height: 1.45; }
+.faq { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(32px, 5vw, 72px); border-top: 2px solid var(--ink); }
+.faq > div { padding: 26px 0; border-bottom: 1px solid var(--line); }
+.faq dt { font-size: 20px; font-weight: 600; line-height: 1.3; color: var(--ink); margin-bottom: 8px; }
+.faq dd { margin: 0; font-size: 17px; line-height: 1.55; color: var(--mid); max-width: 52ch; }
+.proto-note { font-size: 13.5px; color: var(--muted); margin: -12px 0 20px; }
+@media (max-width: 860px) { .faq { grid-template-columns: 1fr; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
