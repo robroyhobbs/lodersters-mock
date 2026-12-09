@@ -57,10 +57,10 @@
 
   var PARTS = {
     1: { title: 'Unibody frame', body: 'A one-piece frame built for tough, changing ramp conditions, carrying loads up to 150 lb.', spec: 'Under 32 lb per board' },
-    2: { title: 'Tool-free coupler', body: 'Boards connect quickly end to end, so you can adjust the overall length to fit the hold.', spec: '42 in per board, up to 17.5 ft' },
+    2: { title: 'End-to-end connection', body: 'Boards connect quickly end to end, so you can adjust the overall length to fit the hold.', spec: '42 in per board, up to 17.5 ft' },
     3: { title: 'Controls and safety stop', body: 'Standard controls for speed, direction and safety stops, right on the board.', spec: '6, 12 or 18 bags a minute' },
     4: { title: 'Wireless sync', body: 'Boards communicate wirelessly for fast setup and synchronized operation. No cables on the hold floor.', spec: 'Synchronized speed and stops' },
-    5: { title: 'Battery and hub', body: 'Each board is battery powered and recharges in the compact hub on the belt loader between flights.', spec: '5 boards and 1 charging hub' }
+    5: { title: 'Battery and hub', body: 'Each board is battery powered and recharges between flights in the hub, mounted on the belt loader or in a baggage cart.', spec: '5 boards and 1 charging hub' }
   };
 
   function $(s, r) { return (r || document).querySelector(s); }
@@ -204,7 +204,7 @@
     if (!modal) return;
     $$('[data-open-video]').forEach(function (b) {
       b.addEventListener('click', function () {
-        $('[data-video-mount]', modal).innerHTML = '<iframe src="' + DEMO_URL + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Loadsters demo video"></iframe>';
+        $('[data-video-mount]', modal).innerHTML = '<iframe src="' + DEMO_URL + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Loadsters walkthrough video"></iframe>';
         openModal(modal);
       });
     });
@@ -293,10 +293,16 @@
     });
   }
 
-  /* ---------- Contact form ---------- */
+  /* ---------- Contact and trade-show forms ---------- */
+  var SHOW_NEXT = {
+    'Just looking': 'we would email you the spec sheet and the walkthrough video',
+    'Interested': 'Jon Mitchell would follow up by email to answer your questions',
+    'Trial': 'Jon Mitchell would reach out to plan a field trial. You can also pick a time now'
+  };
   function initForm() {
+    var params = new URLSearchParams(window.location.search);
     var select = $('[data-topic-select]');
-    var urlTopic = new URLSearchParams(window.location.search).get('topic');
+    var urlTopic = params.get('topic');
     if (select && urlTopic) {
       Array.prototype.forEach.call(select.options, function (o) { if (o.value === urlTopic || o.text === urlTopic) select.value = o.value; });
     }
@@ -305,10 +311,29 @@
     });
     var form = $('[data-form]'), done = $('[data-form-done]');
     if (!form || !done) return;
+    // Prefill from a link or a badge-scan QR code: ?name=&email=&company=&role=&event=
+    ['name', 'email', 'company'].forEach(function (k) {
+      var v = params.get(k);
+      if (v && form.elements[k]) form.elements[k].value = v;
+    });
+    var role = params.get('role');
+    if (role && form.elements.role) {
+      Array.prototype.forEach.call(form.elements.role.options, function (o) { if (o.text.toLowerCase() === role.toLowerCase()) form.elements.role.value = o.value; });
+    }
+    if (form.elements.event) form.elements.event.value = params.get('event') || '';
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var name = (form.elements.name.value || 'there').trim().split(' ')[0];
-      $('[data-form-done-text]', done).textContent = 'Thanks, ' + name + '. This is a prototype, so nothing was sent. On the live site, your request about ' + form.elements.topic.options[form.elements.topic.selectedIndex].text.toLowerCase() + ' goes straight to the Loadsters team.';
+      var text, cta = $('[data-done-cta]', done);
+      if (form.hasAttribute('data-show-form')) {
+        var picked = form.querySelector('input[name="interest"]:checked');
+        var level = picked ? picked.value : 'Interested';
+        text = 'Thanks, ' + name + '. This is a prototype, so nothing was sent. On the live site, ' + SHOW_NEXT[level] + '.';
+        if (cta) cta.hidden = level !== 'Trial';
+      } else {
+        text = 'Thanks, ' + name + '. This is a prototype, so nothing was sent. On the live site, your request about ' + form.elements.topic.options[form.elements.topic.selectedIndex].text.toLowerCase() + ' goes straight to the Loadsters team.';
+      }
+      $('[data-form-done-text]', done).textContent = text;
       form.hidden = true;
       done.classList.add('visible');
       done.focus();
