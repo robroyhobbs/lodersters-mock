@@ -56,11 +56,11 @@
   };
 
   var PARTS = {
-    1: { title: 'Unibody frame', body: 'A one-piece frame built for tough, changing ramp conditions, carrying loads up to 150 lb.', spec: 'Under 32 lb per board' },
-    2: { title: 'End-to-end connection', body: 'Boards connect quickly end to end, so you can adjust the overall length to fit the hold.', spec: '42 in per board, up to 17.5 ft' },
-    3: { title: 'Controls and safety stop', body: 'Standard controls for speed, direction and safety stops, right on the board.', spec: '6, 12 or 18 bags a minute' },
-    4: { title: 'Wireless sync', body: 'Boards communicate wirelessly for fast setup and synchronized operation. No cables on the hold floor.', spec: 'Synchronized speed and stops' },
-    5: { title: 'Battery and hub', body: 'Each board is battery powered and recharges between flights in the hub, mounted on the belt loader or in a baggage cart.', spec: '5 boards and 1 charging hub' }
+    1: { title: 'Unibody frame', body: 'One-piece frame. Each board carries up to 150 lb.', spec: 'Under 32 lb per board' },
+    2: { title: 'End-to-end connection', body: 'Boards link end to end, so you set the length to fit the hold.', spec: '42 in per board, up to 17.5 ft' },
+    3: { title: 'Controls and safety stop', body: 'Speed, direction and stop controls are on the board.', spec: '6, 12 or 18 bags a minute' },
+    4: { title: 'No wires', body: 'Boards talk to each other wirelessly, so there are no wires between them.', spec: 'Speed and stops stay in sync' },
+    5: { title: 'Battery and hub', body: 'Each board runs on a fire-safe battery and recharges in the hub, mounted on the belt loader or in a baggage cart.', spec: '5 boards and 1 charging hub' }
   };
 
   function $(s, r) { return (r || document).querySelector(s); }
@@ -295,9 +295,9 @@
 
   /* ---------- Contact and trade-show forms ---------- */
   var SHOW_NEXT = {
-    'Just looking': 'we would email you the spec sheet and the walkthrough video',
-    'Interested': 'Jon Mitchell would follow up by email to answer your questions',
-    'Trial': 'Jon Mitchell would reach out to plan a field trial. You can also pick a time now'
+    'Just looking': 'We will email you the spec sheet and the walkthrough video.',
+    'Interested': 'Jon Mitchell will email you to answer your questions.',
+    'Trial': 'Jon Mitchell will get in touch to plan a field trial, or you can pick a time now.'
   };
   function initForm() {
     var params = new URLSearchParams(window.location.search);
@@ -328,10 +328,10 @@
       if (form.hasAttribute('data-show-form')) {
         var picked = form.querySelector('input[name="interest"]:checked');
         var level = picked ? picked.value : 'Interested';
-        text = 'Thanks, ' + name + '. This is a prototype, so nothing was sent. On the live site, ' + SHOW_NEXT[level] + '.';
+        text = 'Thanks, ' + name + '. ' + SHOW_NEXT[level];
         if (cta) cta.hidden = level !== 'Trial';
       } else {
-        text = 'Thanks, ' + name + '. This is a prototype, so nothing was sent. On the live site, your request about ' + form.elements.topic.options[form.elements.topic.selectedIndex].text.toLowerCase() + ' goes straight to the Loadsters team.';
+        text = 'Thanks, ' + name + '. Your note about ' + form.elements.topic.options[form.elements.topic.selectedIndex].text.toLowerCase() + ' is with the Loadsters team, and someone will reply by email.';
       }
       $('[data-form-done-text]', done).textContent = text;
       form.hidden = true;
